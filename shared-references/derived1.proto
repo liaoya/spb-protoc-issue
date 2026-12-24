@@ -1,0 +1,8 @@
+syntax = "proto3";
+package repro.shared;
+
+import "base.proto";
+
+message Derived1 {
+  repro.shared.Base base = 1;
+}

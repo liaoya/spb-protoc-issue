@@ -21,3 +21,7 @@ Each case: run `spb-protoc --cpp_out out -I <dir> <root.proto>`. Standard `proto
     # fail/root.proto:5:9: fail/mid.proto:7:3: type can't be resolved   (exit 1)
     spb-protoc --cpp_out out -I pass pass/root.proto
     # OK (exit 0) -- only the import order differs
+    spb-protoc --cpp_out out -I shared-references shared-references/*.proto
+    # shared-references/root.proto:5:9: shared-references/derived2.proto:7:3: type can't be resolved   (exit 1)
+    # In this case, `root` imports `derived1` and `derived2`, and both import `base.proto`
+    # This case is not fixable by changing the import order or the file layout in the repository

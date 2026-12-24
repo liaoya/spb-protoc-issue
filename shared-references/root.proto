@@ -1,0 +1,10 @@
+syntax = "proto3";
+package repro.shared;
+
+import "derived1.proto";
+import "derived2.proto";
+
+message Root {
+  repro.shared.Derived1 derived1 = 1;
+  repro.shared.Derived2 derived2 = 2;
+}
