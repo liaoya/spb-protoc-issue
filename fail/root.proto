@@ -1,0 +1,9 @@
+syntax = "proto3";
+package repro.root;
+
+import "base.proto";
+import "mid.proto";
+
+message Root {
+  repro.mid.Mid mid = 1;
+}

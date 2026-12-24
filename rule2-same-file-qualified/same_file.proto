@@ -1,0 +1,10 @@
+syntax = "proto3";
+package repro.same;
+
+message Inner {
+  int32 value = 1;
+}
+
+message Outer {
+  repro.same.Inner inner = 1;
+}
